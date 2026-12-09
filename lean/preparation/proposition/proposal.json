@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define the parameter sets by\n$$\n\\begin{aligned}\nA &= \\{(c,\\sigma)\\in\\mathbb R^2 : c>0,\\ \\sigma>0,\\ c^2+\\sigma^2<1\\},\\\\\nA_1 &= \\{(c,\\sigma)\\in A : c\\ge \\tfrac12 \\text{ or } \\sigma<c\\},\\\\\nA_2 &= \\{(c,\\sigma)\\in A : \\sigma>\\sqrt{3}\\,c \\text{ or } c<\\sigma<1-c\\}.\n\\end{aligned}\n$$\n\nFor every $(c,\\sigma)\\in A\\setminus(A_1\\cup A_2)$",
+      "id": "remaining-domain",
+      "lean_fragment": "def StepanovHerrmannGuhrQIII5.domainD (c σ : ℝ) : Prop :=\n  (0 < c ∧ 0 < σ ∧ c ^ 2 + σ ^ 2 < 1) ∧\n    ¬ (c ≥ 1 / 2 ∨ σ < c) ∧\n    ¬ (σ > Real.sqrt 3 * c ∨ (c < σ ∧ σ < 1 - c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is an integer $m\\ge 2$ such that for every integer $n\\ge m$ there exists an $n\\times n$ correlation matrix $C$",
+      "id": "eventual-existence",
+      "lean_fragment": "  ∀ c σ : ℝ, StepanovHerrmannGuhrQIII5.domainD c σ →\n    ((∃ m : ℕ, ∀ n ≥ m, ∃ a : Matrix (Fin n) (Fin n) ℝ,\n      StepanovHerrmannGuhrQIII5.IsCorrelation a ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A correlation matrix is a real symmetric positive semidefinite matrix with all diagonal entries equal to $1$.",
+      "id": "correlation-matrix",
+      "lean_fragment": "def StepanovHerrmannGuhrQIII5.IsCorrelation {n : ℕ} (c : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  c.PosSemidef ∧ ∀ i, c i i = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A correlation matrix is a real symmetric positive semidefinite matrix with all diagonal entries equal to $1$. For $n\\ge 2$, its off-diagonal mean and standard deviation are\n$$\nc(C)=\\frac{2}{n(n-1)}\\sum_{1\\le j<i\\le n} C_{ij},\n\\qquad\n\\sigma(C)=\\sqrt{\\frac{2}{n(n-1)}\\sum_{1\\le j<i\\le n} C_{ij}^2-c(C)^2}.\n$$",
+      "id": "off-diagonal-moments",
+      "lean_fragment": "noncomputable def StepanovHerrmannGuhrQIII5.meanCorr {n : ℕ} (c : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  2 / ((n : ℝ) * ((n : ℝ) - 1)) * ∑ i, ∑ j with j < i, c i j\n\n/-- The source standard deviation over the off-diagonal correlations. -/\nnoncomputable def StepanovHerrmannGuhrQIII5.stdCorr {n : ℕ} (c : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  Real.sqrt (2 / ((n : ℝ) * ((n : ℝ) - 1)) *\n    ∑ i, ∑ j with j < i, c i j ^ 2 - StepanovHerrmannGuhrQIII5.meanCorr c ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $\\delta_n=(1,\\ldots,1)/\\sqrt n$. For an orthonormal eigenbasis $(v_j)_{j=1}^n$ with $Cv_j=\\lambda_jv_j$ and $\\lambda_1\\ge\\cdots\\ge\\lambda_n$, let $w_j=\\langle v_j,\\delta_n\\rangle^2$ and $w_{\\max}=\\max_{1\\le j\\le n}w_j$.",
+      "id": "eigenbasis-and-weights",
+      "lean_fragment": "noncomputable def StepanovHerrmannGuhrQIII5.delta (n : ℕ) : EuclideanSpace ℝ (Fin n) :=\n  WithLp.toLp 2 (fun _ => (Real.sqrt (n : ℝ))⁻¹)\n\n/-- Every top eigenvector has less weight than another vector in each eigenbasis. -/\ndef StepanovHerrmannGuhrQIII5.SatisfiesWGap {n : ℕ} (c : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ (v : OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)))\n    (l : Fin n → ℝ),\n    (∀ j, c *ᵥ (v j : Fin n → ℝ) = l j • (v j : Fin n → ℝ)) →\n    ∀ i, (∀ j, l j ≤ l i) →\n      ∃ j, j ≠ i ∧\n        ⟪v i, StepanovHerrmannGuhrQIII5.delta n⟫ ^ 2 < ⟪v j, StepanovHerrmannGuhrQIII5.delta n⟫ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The strict inequality means that some $j\\ge 2$ has $w_j>w_1$. If $\\lambda_1$ is repeated, the requirement ranges over every such eigenbasis, including every choice of its first vector.",
+      "id": "strict-weight-gap",
+      "lean_fragment": "def StepanovHerrmannGuhrQIII5.SatisfiesWGap {n : ℕ} (c : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ (v : OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)))\n    (l : Fin n → ℝ),\n    (∀ j, c *ᵥ (v j : Fin n → ℝ) = l j • (v j : Fin n → ℝ)) →\n    ∀ i, (∀ j, l j ≤ l i) →\n      ∃ j, j ≠ i ∧\n        ⟪v i, StepanovHerrmannGuhrQIII5.delta n⟫ ^ 2 < ⟪v j, StepanovHerrmannGuhrQIII5.delta n⟫ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $(c,\\sigma)\\in A\\setminus(A_1\\cup A_2)$, prove that $c<\\sigma$ if and only if there is an integer $m\\ge 2$ such that for every integer $n\\ge m$ there exists an $n\\times n$ correlation matrix $C$ with $c(C)=c$ and $\\sigma(C)=\\sigma$ that satisfies $w_1<w_{\\max}$ for every choice of orthonormal eigenbasis ordered by decreasing eigenvalue.",
+      "id": "pointwise-classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ c σ : ℝ, StepanovHerrmannGuhrQIII5.domainD c σ →\n    ((∃ m : ℕ, ∀ n ≥ m, ∃ a : Matrix (Fin n) (Fin n) ℝ,\n      StepanovHerrmannGuhrQIII5.IsCorrelation a ∧\n        StepanovHerrmannGuhrQIII5.meanCorr a = c ∧ StepanovHerrmannGuhrQIII5.stdCorr a = σ ∧\n        StepanovHerrmannGuhrQIII5.SatisfiesWGap a) ↔ c < σ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71372dd0f49dc8fbc24fd5e87fc2abe9fb751ed7",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition classifies eventual existence of a strict weight-gap correlation matrix at every point of the remaining region, including equality of the two parameters.",
+      "credit": "Yuriy Stepanov, Hendrik Herrmann and Thomas Guhr pose Question III.5 in arXiv:2104.08966v1. The pointwise criterion is proved by TrureTuring’s pinned CorrelationTopEigenvectorWeight.result.",
+      "motivation": "Mean correlation and its off-diagonal spread constrain the alignment of a leading eigenvector with the normalized all-ones vector. The question concerns the region left between the paper’s equality and counterexample results.",
+      "statement": "Define the parameter sets by\n$$\n\\begin{aligned}\nA &= \\{(c,\\sigma)\\in\\mathbb R^2 : c>0,\\ \\sigma>0,\\ c^2+\\sigma^2<1\\},\\\\\nA_1 &= \\{(c,\\sigma)\\in A : c\\ge \\tfrac12 \\text{ or } \\sigma<c\\},\\\\\nA_2 &= \\{(c,\\sigma)\\in A : \\sigma>\\sqrt{3}\\,c \\text{ or } c<\\sigma<1-c\\}.\n\\end{aligned}\n$$\n\nFor every $(c,\\sigma)\\in A\\setminus(A_1\\cup A_2)$, prove that $c<\\sigma$ if and only if there is an integer $m\\ge 2$ such that for every integer $n\\ge m$ there exists an $n\\times n$ correlation matrix $C$ with $c(C)=c$ and $\\sigma(C)=\\sigma$ that satisfies $w_1<w_{\\max}$ for every choice of orthonormal eigenbasis ordered by decreasing eigenvalue.",
+      "title": "Leading eigenvector weight of correlation matrices (Stepanov–Herrmann–Guhr, Question III.5)"
+    },
+    "zh": {
+      "contribution": "登记命题逐点判定剩余区域能否在每个充分大的维度实现严格权重差，同时涵盖两个参数相等的边界情形。",
+      "credit": "Yuriy Stepanov、Hendrik Herrmann 和 Thomas Guhr 在 arXiv:2104.08966v1 提出第 III.5 问。该逐点充要条件的证明见 TrureTuring 固定提交中的 CorrelationTopEigenvectorWeight.result。",
+      "motivation": "非对角相关系数的均值和标准差会限制首特征向量与归一化全一向量的对齐程度。第 III.5 问考察论文的权重相等和严格差距结果尚未覆盖的区域。",
+      "statement": "定义参数区域\n$$\n\\begin{aligned}\nA &= \\{(c,\\sigma)\\in\\mathbb R^2 : c>0,\\ \\sigma>0,\\ c^2+\\sigma^2<1\\},\\\\\nA_1 &= \\{(c,\\sigma)\\in A : c\\ge \\tfrac12 \\text{ 或 } \\sigma<c\\},\\\\\nA_2 &= \\{(c,\\sigma)\\in A : \\sigma>\\sqrt{3}\\,c \\text{ 或 } c<\\sigma<1-c\\}.\n\\end{aligned}\n$$\n\n证明对每个 $(c,\\sigma)\\in A\\setminus(A_1\\cup A_2)$，$c<\\sigma$ 当且仅当存在整数 $m\\ge 2$，使得对每个整数 $n\\ge m$，均存在一个 $n\\times n$ 相关矩阵 $C$，满足 $c(C)=c$、$\\sigma(C)=\\sigma$，且对任意按特征值从大到小排列的标准正交特征基，均有 $w_1<w_{\\max}$。",
+      "title": "相关矩阵首特征向量的权重（Stepanov–Herrmann–Guhr 第 III.5 问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-193935-1C86-StepanovHerrmannGuhrCorrelationTopEigenvectorWeight",
+  "review_scope": {
+    "boundary_cases": "Zero parameters and the unit-circle boundary are excluded by A. The retained diagonal and retained A₂ edges use the exact strict and weak comparisons of the source.",
+    "correspondence": {
+      "conclusion": "At each remaining parameter pair, the frozen proposition asserts both implications between c < σ and existence of a real correlation matrix with the exact moments and the universal strict weight gap in each sufficiently large dimension.",
+      "correspondence": "Raising the threshold to max(m, 2) reconciles the dimension conventions. Reindexing a basis with any chosen maximal eigenvector first identifies the universal strict gap tests. The frozen and pinned Lean claims match under unfolding.",
+      "definitions": "Section II.A defines a real correlation matrix and its two off-diagonal moments. Equation (II.8), Theorem III.1 and Definition VI.1 define the normalization, weights and strict comparison across eigenbases.",
+      "hypotheses": "The parameters belong to A minus the union of A₁ and A₂ from p. 7, and the dimension ranges over integers in a tail beginning at least at two.",
+      "reviewer": "site-review-WbNKrl5nPPMPsb3QZg1fv3TnZbZRkz2PjGOALj0Iia8",
+      "scope": "The original question concerns pointwise existence in the remaining region with a threshold depending on the pair. The biconditional packages its full classification using the criterion proved in the pinned TrureTuring declaration.",
+      "source_statement": "Question III.5 in §III of arXiv:2104.08966v1, p. 7, asks for strict-gap existence given a point in the remaining domain and sufficiently large dimension. Section VII, p. 18 records the question as unanswered."
+    },
+    "dependencies": "The proposition imports Mathlib for its matrix and spectral vocabulary. The separate proof cites the public TrureTuring result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "domains": "The parameter domain is a subset of ℝ². For each eligible natural dimension the matrix and eigenvectors use real entries, and the basis and matrix indices have size n.",
+    "nonvacuity": "Both (1/4, 1/4) and (2/5, 3/5) satisfy the parameter assumptions. For each fixed parameter pair, every dimension above its threshold is tested, and symmetry supplies orthonormal eigenbases.",
+    "preparer": "site-publication-71372dd0f49dc8fbc24fd5e87fc2abe9fb751ed7",
+    "reviewer": "site-review-WbNKrl5nPPMPsb3QZg1fv3TnZbZRkz2PjGOALj0Iia8",
+    "source_sha256": "c9cdc3a7d51845db690483fe4ae65e8cbcf0a5716f3914cb38d2806cae523578",
+    "target_digest": "55e2cdfe8833eb0aa2f91bfadb65562ecbbb55e039740fb823403f8e0a9147eb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yuriy Stepanov",
+      "Hendrik Herrmann",
+      "Thomas Guhr"
+    ],
+    "locator": "arXiv:2104.08966v1, §III, Question III.5 and Eqs. (III.8)–(III.9), printed and PDF p. 7.",
+    "path": "README.md",
+    "prior_credit": "Stepanov, Herrmann and Guhr posed Question III.5 after Theorems III.3 and III.4. TrureTuring's D5.S3.Estimation.CorrelationTopEigenvectorWeight.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the pointwise equivalence for the entire remaining domain.",
+    "revision": "71372dd0f49dc8fbc24fd5e87fc2abe9fb751ed7",
+    "sha256": "c9cdc3a7d51845db690483fe4ae65e8cbcf0a5716f3914cb38d2806cae523578"
+  },
+  "source_digest": "c9cdc3a7d51845db690483fe4ae65e8cbcf0a5716f3914cb38d2806cae523578",
+  "sources": {
+    "README.md": {
+      "sha256": "c9cdc3a7d51845db690483fe4ae65e8cbcf0a5716f3914cb38d2806cae523578"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix Finset\nopen scoped BigOperators RealInnerProductSpace\n\n/- Definitions follow D5/S3/Estimation/CorrelationTopEigenvectorWeight.lean\n   at TrureTuring revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5. -/\n\n/-- A real positive semidefinite matrix with unit diagonal. -/\ndef StepanovHerrmannGuhrQIII5.IsCorrelation {n : ℕ} (c : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  c.PosSemidef ∧ ∀ i, c i i = 1\n\n/-- The mean over strictly lower triangular correlation coefficients. -/\nnoncomputable def StepanovHerrmannGuhrQIII5.meanCorr {n : ℕ} (c : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  2 / ((n : ℝ) * ((n : ℝ) - 1)) * ∑ i, ∑ j with j < i, c i j\n\n/-- The source standard deviation over the off-diagonal correlations. -/\nnoncomputable def StepanovHerrmannGuhrQIII5.stdCorr {n : ℕ} (c : Matrix (Fin n) (Fin n) ℝ) : ℝ :=\n  Real.sqrt (2 / ((n : ℝ) * ((n : ℝ) - 1)) *\n    ∑ i, ∑ j with j < i, c i j ^ 2 - StepanovHerrmannGuhrQIII5.meanCorr c ^ 2)\n\n/-- The normalized all-ones vector. -/\nnoncomputable def StepanovHerrmannGuhrQIII5.delta (n : ℕ) : EuclideanSpace ℝ (Fin n) :=\n  WithLp.toLp 2 (fun _ => (Real.sqrt (n : ℝ))⁻¹)\n\n/-- Every top eigenvector has less weight than another vector in each eigenbasis. -/\ndef StepanovHerrmannGuhrQIII5.SatisfiesWGap {n : ℕ} (c : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ (v : OrthonormalBasis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)))\n    (l : Fin n → ℝ),\n    (∀ j, c *ᵥ (v j : Fin n → ℝ) = l j • (v j : Fin n → ℝ)) →\n    ∀ i, (∀ j, l j ≤ l i) →\n      ∃ j, j ≠ i ∧\n        ⟪v i, StepanovHerrmannGuhrQIII5.delta n⟫ ^ 2 < ⟪v j, StepanovHerrmannGuhrQIII5.delta n⟫ ^ 2\n\n/-- The source domain A minus the union of A₁ and A₂. -/\ndef StepanovHerrmannGuhrQIII5.domainD (c σ : ℝ) : Prop :=\n  (0 < c ∧ 0 < σ ∧ c ^ 2 + σ ^ 2 < 1) ∧\n    ¬ (c ≥ 1 / 2 ∨ σ < c) ∧\n    ¬ (σ > Real.sqrt 3 * c ∨ (c < σ ∧ σ < 1 - c))\n\n/-- Question III.5 under the preregistered eventual-existence reading. -/\ndef wishpool_target_prop : Prop :=\n  ∀ c σ : ℝ, StepanovHerrmannGuhrQIII5.domainD c σ →\n    ((∃ m : ℕ, ∀ n ≥ m, ∃ a : Matrix (Fin n) (Fin n) ℝ,\n      StepanovHerrmannGuhrQIII5.IsCorrelation a ∧\n        StepanovHerrmannGuhrQIII5.meanCorr a = c ∧ StepanovHerrmannGuhrQIII5.stdCorr a = σ ∧\n        StepanovHerrmannGuhrQIII5.SatisfiesWGap a) ↔ c < σ)\n",
+    "state": "preparing",
+    "target_digest": "55e2cdfe8833eb0aa2f91bfadb65562ecbbb55e039740fb823403f8e0a9147eb"
+  },
+  "target_id": "proposition"
+}
