@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-193935-1C86-StepanovHerrmannGuhrCorrelationTopEigenvectorWeight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the parameter sets by\n$$\n\\begin{aligned}\nA &= \\{(c,\\sigma)\\in\\mathbb R^2 : c>0,\\ \\sigma>0,\\ c^2+\\sigma^2<1\\},\\\\\nA_1 &= \\{(c,\\sigma)\\in A : c\\ge \\tfrac12 \\text{ or } \\sigma<c\\},\\\\\nA_2 &= \\{(c,\\sigma)\\in A : \\sigma>\\sqrt{3}\\,c \\text{ or } c<\\sigma<1-c\\}.\n\\end{aligned}\n$$\n\nFor every $(c,\\sigma)\\in A\\setminus(A_1\\cup A_2)$, prove that $c<\\sigma$ if and only if there is an integer $m\\ge 2$ such that for every integer $n\\ge m$ there exists an $n\\times n$ correlation matrix $C$ with $c(C)=c$ and $\\sigma(C)=\\sigma$ that satisfies $w_1<w_{\\max}$ for every choice of orthonormal eigenbasis ordered by decreasing eigenvalue.",
+          "title": "Leading eigenvector weight of correlation matrices (Stepanov–Herrmann–Guhr, Question III.5)",
+          "value": "The classification identifies the part of the remaining parameter region where the leading eigenvector can have strictly less alignment with the normalized all-ones vector than another eigenvector in every sufficiently large dimension."
+        },
+        "zh": {
+          "statement": "定义参数区域\n$$\n\\begin{aligned}\nA &= \\{(c,\\sigma)\\in\\mathbb R^2 : c>0,\\ \\sigma>0,\\ c^2+\\sigma^2<1\\},\\\\\nA_1 &= \\{(c,\\sigma)\\in A : c\\ge \\tfrac12 \\text{ 或 } \\sigma<c\\},\\\\\nA_2 &= \\{(c,\\sigma)\\in A : \\sigma>\\sqrt{3}\\,c \\text{ 或 } c<\\sigma<1-c\\}.\n\\end{aligned}\n$$\n\n证明对每个 $(c,\\sigma)\\in A\\setminus(A_1\\cup A_2)$，$c<\\sigma$ 当且仅当存在整数 $m\\ge 2$，使得对每个整数 $n\\ge m$，均存在一个 $n\\times n$ 相关矩阵 $C$，满足 $c(C)=c$、$\\sigma(C)=\\sigma$，且对任意按特征值从大到小排列的标准正交特征基，均有 $w_1<w_{\\max}$。",
+          "title": "相关矩阵首特征向量的权重（Stepanov–Herrmann–Guhr 第 III.5 问）",
+          "value": "这一判定刻画了剩余参数区域中哪些点允许在每个充分大的维度构造相关矩阵，使首特征向量与归一化全一向量的对齐程度严格小于另一特征向量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yuriy Stepanov",
+          "Hendrik Herrmann",
+          "Thomas Guhr"
+        ],
+        "locator": "arXiv:2104.08966v1, §III, Question III.5 and Eqs. (III.8)–(III.9), printed and PDF p. 7.",
+        "path": "README.md",
+        "prior_credit": "Stepanov, Herrmann and Guhr posed Question III.5 after Theorems III.3 and III.4. TrureTuring's D5.S3.Estimation.CorrelationTopEigenvectorWeight.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the pointwise equivalence for the entire remaining domain.",
+        "revision": "71372dd0f49dc8fbc24fd5e87fc2abe9fb751ed7",
+        "sha256": "c9cdc3a7d51845db690483fe4ae65e8cbcf0a5716f3914cb38d2806cae523578"
+      },
+      "state": "preparing",
+      "target_digest": "55e2cdfe8833eb0aa2f91bfadb65562ecbbb55e039740fb823403f8e0a9147eb"
+    }
+  }
 }
