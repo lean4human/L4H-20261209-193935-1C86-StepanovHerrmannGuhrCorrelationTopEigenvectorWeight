@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The diagonal σ = c is retained for 0 < c < 1/2. On the σ > c portion the two A₂ edges can be included, subject to the strict conditions of A.",
+      "clause": "remaining-domain",
+      "conclusion": "The equivalence is required at every retained point of the set difference. Its threshold is allowed to depend on that point.",
+      "definitions": "domainD combines membership in A with the separate negations of membership in A₁ and A₂.",
+      "dependencies": "This clause uses only the real order, arithmetic and the nonnegative square root of 3. The spectral argument is downstream of this domain restriction.",
+      "hypotheses": "A imposes positive c and σ and squared radius less than one. A₁ uses c ≥ 1/2 or σ < c. A₂ uses σ > √3 c or c < σ < 1−c.",
+      "nonvacuity": "The points (1/4, 1/4) and (2/5, 3/5) belong to the domain and exercise equality and strict inequality respectively.",
+      "quantifiers": "The outer quantifiers range over each pair of real parameters c and σ independently.",
+      "scope_and_credit": "The sets A, A₁ and A₂ are given by the prose and equations (III.8) and (III.9) on p. 7 of arXiv:2104.08966v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Replace any Lean threshold m by max(m, 2) to recover the prose cutoff. A prose threshold at least two is already a natural number.",
+      "clause": "eventual-existence",
+      "conclusion": "Lean’s ∃ m, ∀ n ≥ m preserves existence in every sufficiently large dimension and allows the matrix to vary with n.",
+      "definitions": "Matrix (Fin n) (Fin n) ℝ codes a real n by n matrix, with zero-based finite indices corresponding to the paper’s one-based indices.",
+      "dependencies": "The correspondence uses the natural dimension index and monotonicity of eventual existence under raising its threshold.",
+      "hypotheses": "The pair is in the remaining region. Each chosen matrix must satisfy the correlation, moment and universal basis conditions together.",
+      "nonvacuity": "The quantified tail includes infinitely many dimensions and imposes a witness in each of them. The lower cutoff does not make that tail empty.",
+      "quantifiers": "After a parameter pair is fixed, one threshold m is chosen. Every natural n at least m has its own existential matrix witness.",
+      "scope_and_credit": "Question III.5 on p. 7 specifies n ≥ 2 sufficiently large for a given parameter pair. Its pointwise scope allows the threshold to depend on the pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive semidefiniteness allows zero eigenvalues. The unit diagonal requirement holds at any allowed matrix dimension.",
+      "clause": "correlation-matrix",
+      "conclusion": "The predicate is equivalent to conditions (i)–(iii) for a real correlation matrix from §II.A.",
+      "definitions": "Over the reals, Matrix.PosSemidef includes Hermitian symmetry and a nonnegative quadratic form. The conjunction imposes Cᵢᵢ = 1.",
+      "dependencies": "The correspondence uses Mathlib’s Matrix.PosSemidef and the agreement of conjugate transpose with transpose over ℝ.",
+      "hypotheses": "Each witness is a single matrix satisfying both positive semidefiniteness and the diagonal condition, as well as the separate moment and gap predicates.",
+      "nonvacuity": "The identity matrix satisfies the correlation predicate in dimensions n ≥ 2. The prescribed positive moments further constrain witnesses for the full target.",
+      "quantifiers": "The real matrix has n rows and n columns. Its unit diagonal condition applies to every index i in Fin n.",
+      "scope_and_credit": "The matrix definition is in the paragraph after conditions (i)–(iii), §II.A, p. 2 of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the off-diagonal sample has one coefficient, so the variance is zero. Raising the eventual threshold preserves the question’s dimension range.",
+      "clause": "off-diagonal-moments",
+      "conclusion": "Lean’s two equations express the prescribed correlation mean and standard deviation of the same witness matrix.",
+      "definitions": "meanCorr divides the lower-triangle sum by the pair count n(n−1)/2. stdCorr takes the real square root of the normalized sum of squares minus the mean squared.",
+      "dependencies": "The correspondence uses Fin sums, the real coercion of n and Real.sqrt, with the same normalization in both moments.",
+      "hypotheses": "The prose models the moments for n ≥ 2, which ensures a positive denominator. At the target’s witness the two values are exactly c and σ.",
+      "nonvacuity": "For n ≥ 2 there is at least one strictly lower triangular entry. The radicand is an average of squared deviations, hence nonnegative.",
+      "quantifiers": "Both sums range over each pair 1 ≤ j < i ≤ n once. Passing to Fin n subtracts one from both indices and preserves strict order.",
+      "scope_and_credit": "These are equations (II.11) and (II.12) in §II.A, p. 2. The Lean sum order implements the paper’s condition i > j.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing the sign of an eigenvector preserves its squared weight. Varying a basis inside a multiple eigenspace is covered by the universal basis quantifier.",
+      "clause": "eigenbasis-and-weights",
+      "conclusion": "Each eligible basis carries the same vector-by-vector weight assignment as the paper. The maximal eigenvalue test identifies the possible leading indices.",
+      "definitions": "The equation C *ᵥ vⱼ = λⱼ • vⱼ is the real matrix eigenvector equation. The constant coordinates of delta are 1/√n, and the squared inner product is wⱼ.",
+      "dependencies": "This correspondence uses the real Euclidean inner product, finite reindexing of bases and the usual normalization of the all-ones vector.",
+      "hypotheses": "The underlying matrix is real symmetric, and a basis counted by the gap test satisfies all of the eigenvector equations.",
+      "nonvacuity": "The real symmetric spectral theorem supplies orthonormal eigenbases, and n ≥ 2 gives a nonempty set of eigenvalues and finite weights.",
+      "quantifiers": "For each fixed matrix Lean ranges over every orthonormal basis on Fin n and every eigenvalue function satisfying the equations for all its vectors.",
+      "scope_and_credit": "Equation (II.8), Theorem III.1 and Definition VI.1 supply the normalization, squared weights and eigenbasis conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of weights fails the strict inequality, and an eigenvalue tie still requires the test for every leading choice. The comparison index may have the same eigenvalue.",
+      "clause": "strict-weight-gap",
+      "conclusion": "A strictly larger weight at j ≠ i is equivalent to the leading weight being strictly below the maximum over the entire basis and to the paper’s strict comparison with the other indices.",
+      "definitions": "Ordering a finite basis by nonincreasing eigenvalue can place any chosen maximal index first. The maximum weight over the other indices is attained when n ≥ 2.",
+      "dependencies": "Equivalence uses finite sorting, preservation of the eigenvector and weight data under reindexing, and attainment of the finite weight maximum.",
+      "hypotheses": "Only bases satisfying all the eigen-equations are tested. For the compared index i, the hypothesis ∀ j, λⱼ ≤ λᵢ expresses maximality and allows ties.",
+      "nonvacuity": "An ordered eigenbasis exists by symmetry. For n ≥ 2 a leading index has at least one distinct competitor, so the strict comparison is substantive.",
+      "quantifiers": "In every eigenbasis, for every index i with maximal eigenvalue, some distinct index j has strictly larger squared weight.",
+      "scope_and_credit": "Definition VI.1 on p. 12 quantifies over all orthonormal eigenbases and uses the maximum over j ≥ 2. Theorem III.4 on p. 7 confirms the same convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The retained diagonal σ = c gives a negative answer to eventual existence. Retained points with c < σ give an affirmative answer, including the allowed edges of the domain.",
+      "clause": "pointwise-classification",
+      "conclusion": "In the frozen Lean order, eventual existence implies c < σ and c < σ implies eventual existence. The prose lists the two sides of the same biconditional in reverse order.",
+      "definitions": "The existence side combines the real correlation predicate, both exact moment equations and SatisfiesWGap for a matrix in every sufficiently large dimension.",
+      "dependencies": "The target expresses the mathematical predicates directly. The pinned TrureTuring result proves this claim as a prior solution and is used by the separate Solution.lean.",
+      "hypotheses": "The sole external parameter hypothesis is domainD c σ. The existence side carries its own matrix and spectral requirements.",
+      "nonvacuity": "The admissible examples (1/4, 1/4) and (2/5, 3/5) give different truth values for c < σ, so the criterion distinguishes two nonempty parts.",
+      "quantifiers": "The equivalence is inside the quantification over c and σ and the implication from domain membership. The existential dimension threshold is inside its existence side.",
+      "scope_and_credit": "Stepanov, Herrmann and Guhr pose the existence question on the entire remaining domain on p. 7 and leave it open on p. 18. The c < σ criterion is due to the pinned TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "07d646c72639336b95d37999d660c7e0c54a0e4fc8862481475a1d12115af399",
+  "repository": "lean4human/L4H-20261209-193935-1C86-StepanovHerrmannGuhrCorrelationTopEigenvectorWeight",
+  "reviewer_operation": "site-review-WbNKrl5nPPMPsb3QZg1fv3TnZbZRkz2PjGOALj0Iia8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README’s domain, existence sentence and definitions are anchored to all corresponding portions of the frozen Target. Question III.5, the surrounding domain definitions, Definition VI.1 and the closing restatement identify one pointwise eventual-existence problem. The equivalence covers the affirmative and negative cases at every admissible pair, with the criterion and credit identified by the pinned TrureTuring theorem.",
+  "source_digest": "c9cdc3a7d51845db690483fe4ae65e8cbcf0a5716f3914cb38d2806cae523578",
+  "target_id": "proposition"
+}

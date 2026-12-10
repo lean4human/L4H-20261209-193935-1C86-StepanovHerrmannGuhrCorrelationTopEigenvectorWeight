@@ -24,6 +24,30 @@
           "value": "这一判定刻画了剩余参数区域中哪些点允许在每个充分大的维度构造相关矩阵，使首特征向量与归一化全一向量的对齐程度严格小于另一特征向量。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero parameters and the unit-circle boundary are excluded by A. The retained diagonal and retained A₂ edges use the exact strict and weak comparisons of the source.",
+        "correspondence": {
+          "conclusion": "At each remaining parameter pair, the frozen proposition asserts both implications between c < σ and existence of a real correlation matrix with the exact moments and the universal strict weight gap in each sufficiently large dimension.",
+          "correspondence": "Raising the threshold to max(m, 2) reconciles the dimension conventions. Reindexing a basis with any chosen maximal eigenvector first identifies the universal strict gap tests. The frozen and pinned Lean claims match under unfolding.",
+          "definitions": "Section II.A defines a real correlation matrix and its two off-diagonal moments. Equation (II.8), Theorem III.1 and Definition VI.1 define the normalization, weights and strict comparison across eigenbases.",
+          "hypotheses": "The parameters belong to A minus the union of A₁ and A₂ from p. 7, and the dimension ranges over integers in a tail beginning at least at two.",
+          "reviewer": "site-review-WbNKrl5nPPMPsb3QZg1fv3TnZbZRkz2PjGOALj0Iia8",
+          "scope": "The original question concerns pointwise existence in the remaining region with a threshold depending on the pair. The biconditional packages its full classification using the criterion proved in the pinned TrureTuring declaration.",
+          "source_statement": "Question III.5 in §III of arXiv:2104.08966v1, p. 7, asks for strict-gap existence given a point in the remaining domain and sufficiently large dimension. Section VII, p. 18 records the question as unanswered."
+        },
+        "dependencies": "The proposition imports Mathlib for its matrix and spectral vocabulary. The separate proof cites the public TrureTuring result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "domains": "The parameter domain is a subset of ℝ². For each eligible natural dimension the matrix and eigenvectors use real entries, and the basis and matrix indices have size n.",
+        "evidence": {
+          "audit_sha256": "35eae624497518aa160541bfa0a527782ecdd6cfbf09e0aaf978c5ffde016521",
+          "owner_pull_request": 1,
+          "proposal_sha256": "07d646c72639336b95d37999d660c7e0c54a0e4fc8862481475a1d12115af399"
+        },
+        "nonvacuity": "Both (1/4, 1/4) and (2/5, 3/5) satisfy the parameter assumptions. For each fixed parameter pair, every dimension above its threshold is tested, and symmetry supplies orthonormal eigenbases.",
+        "preparer": "site-publication-71372dd0f49dc8fbc24fd5e87fc2abe9fb751ed7",
+        "reviewer": "site-review-WbNKrl5nPPMPsb3QZg1fv3TnZbZRkz2PjGOALj0Iia8",
+        "source_sha256": "c9cdc3a7d51845db690483fe4ae65e8cbcf0a5716f3914cb38d2806cae523578",
+        "target_digest": "55e2cdfe8833eb0aa2f91bfadb65562ecbbb55e039740fb823403f8e0a9147eb"
+      },
       "source": {
         "authors": [
           "Yuriy Stepanov",
@@ -36,7 +60,7 @@
         "revision": "71372dd0f49dc8fbc24fd5e87fc2abe9fb751ed7",
         "sha256": "c9cdc3a7d51845db690483fe4ae65e8cbcf0a5716f3914cb38d2806cae523578"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "55e2cdfe8833eb0aa2f91bfadb65562ecbbb55e039740fb823403f8e0a9147eb"
     }
   }
